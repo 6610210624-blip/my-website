@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PalmOil">
+<meta name="description" content="ระบบจัดการสวนปาล์มน้ำมันในชุมชน">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>ระบบจัดการสวนปาล์มน้ำมัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════════════════════════════════════════════════════
+     SCREEN: LOGIN
+══════════════════════════════════════════════════════════ -->
+<div class="screen active" id="login" style="overflow-y:auto;">
+  <div class="login-bg">
+    <div class="login-hero">
+      <div class="logo-box">🌴</div>
+      <div class="logo-title">ระบบจัดการ<br>สวนปาล์มน้ำมัน</div>
+      <div class="logo-sub">PALM OIL MANAGEMENT SYSTEM</div>
+    </div>
+    <div class="login-card">
+      <div class="login-title">เข้าสู่ระบบ</div>
+      <div class="role-tabs">
+        <button class="role-tab on-farmer" id="tab-farmer" onclick="setRole('farmer')">🌾 เกษตรกร</button>
+        <button class="role-tab" id="tab-shop"   onclick="setRole('shop')">🏪 ร้านรับซื้อ</button>
+        <button class="role-tab" id="tab-admin"  onclick="setRole('admin')">⚙️ Admin</button>
+      </div>
+      <div class="field">
+        <label>รหัสผู้ใช้</label>
+        <input type="text" placeholder="กรอกรหัสผู้ใช้">
+      </div>
+      <div class="field">
+        <label>รหัสผ่าน</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-green" id="login-btn" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--text-mid);cursor:pointer;">ลืมรหัสผ่าน?</p>
+      <p style="text-align:center;margin-top:18px;font-size:11px;color:var(--text-muted);">Demo: กรอกอะไรก็ได้แล้วกด เข้าสู่ระบบ</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     FARMER SCREENS
+══════════════════════════════════════════════════════════ -->
+
+<!-- FARMER HOME -->
+<div class="screen" id="farmer-home">
+  <div class="page-scroll">
+    <div class="hdr hdr-green" style="padding-bottom:46px;">
+      <div class="hdr-row" style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:42px;height:42px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;">🧑‍🌾</div>
+          <div>
+            <div style="font-family:'Prompt',sans-serif;font-size:14px;font-weight:700;color:#fff;">นายธนภัทร ชูประเสริฐ</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);">เกษตรกร · 3 แปลงสวน</div>
+          </div>
+        </div>
+        <button class="icon-btn">🔔</button>
+      </div>
+      <div style="font-family:'Prompt',sans-serif;font-size:23px;font-weight:800;color:#fff;position:relative;z-index:2;">สวัสดี ยินดีต้อนรับ 👋</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;position:relative;z-index:2;">จันทร์, 10 มีนาคม 2568</div>
+    </div>
+
+    <div class="stats-strip stat-lift">
+      <div class="stat-item"><div class="stat-val">3</div><div class="stat-unit">แปลง</div><div class="stat-lbl">จำนวนสวน</div></div>
+      <div class="stat-item"><div class="stat-val">2,450</div><div class="stat-unit">กก.</div><div class="stat-lbl">ผลผลิตเดือนนี้</div></div>
+      <div class="stat-item"><div class="stat-val">18,200</div><div class="stat-unit">บาท</div><div class="stat-lbl">รายรับรวม</div></div>
+    </div>
+
+    <div class="sp"></div>
+    <div class="sec-hd"><h3>เมนูหลัก</h3></div>
+    <div class="menu-grid">
+      <div class="m-item" onclick="goto('plot-list')"><div class="m-icon" style="background:#e8f8ef;">🗺️</div><div class="m-lbl">แปลงสวน</div></div>
+      <div class="m-item" onclick="goto('care-log')"><div class="m-icon" style="background:#fff8e6;">🌿</div><div class="m-lbl">บันทึกดูแลสวน</div></div>
+      <div class="m-item" onclick="goto('harvest')"><div class="m-icon" style="background:#f3e6ff;">📦</div><div class="m-lbl">บันทึกผลผลิต</div></div>
+      <div class="m-item" onclick="goto('shop-list')"><div class="m-icon" style="background:#ffe6f0;">🏪</div><div class="m-lbl">ราคารับซื้อ</div></div>
+      <div class="m-item" onclick="goto('income')"><div class="m-icon" style="background:#e6fff8;">💰</div><div class="m-lbl">รายรับ-รายจ่าย</div></div>
+      <div class="m-item" onclick="goto('report')"><div class="m-icon" style="background:#fff3e6;">📊</div><div class="m-lbl">รายงาน</div></div>
+      <div class="m-item" onclick="goto('farmer-profile')"><div class="m-icon" style="background:#fafae6;">👤</div><div class="m-lbl">โปรไฟล์</div></div>
+      <div class="m-item" onclick="showToast('🔔 การแจ้งเตือน')"><div class="m-icon" style="background:#e6f4ff;">🔔</div><div class="m-lbl">แจ้งเตือน</div></div>
+    </div>
+
+    <div class="sec-hd"><h3>กิจกรรมล่าสุด</h3><a onclick="goto('harvest')">ดูทั้งหมด →</a></div>
+    <div class="row" onclick="goto('harvest')">
+      <div class="row-icon" style="background:#e8f8ef;">📦</div>
+      <div class="row-body"><div class="row-title">เก็บเกี่ยวผลผลิต — แปลง A</div><div class="row-sub">6 มีนาคม 2568</div></div>
+      <span class="chip chip-green">850 กก.</span>
+    </div>
+    <div class="row" onclick="goto('care-log')">
+      <div class="row-icon" style="background:#fff8e6;">🧪</div>
+      <div class="row-body"><div class="row-title">ใส่ปุ๋ยแปลง B</div><div class="row-sub">4 มีนาคม 2568</div></div>
+      <span class="chip chip-gold">เสร็จสิ้น</span>
+    </div>
+    <div class="row" onclick="goto('care-log')">
+      <div class="row-icon" style="background:#ffe6f0;">✂️</div>
+      <div class="row-body"><div class="row-title">ตัดแต่งทางใบ — แปลง C</div><div class="row-sub">28 กุมภาพันธ์ 2568</div></div>
+      <span class="chip chip-grey">เสร็จแล้ว</span>
+    </div>
+
+    <!-- Install Banner -->
+    <div id="install-banner" class="install-banner">
+      <span style="font-size:28px;">🌴</span>
+      <div class="install-txt"><strong>ติดตั้งแอพได้เลย!</strong><p>บันทึกไว้บนหน้าจอมือถือของคุณ</p></div>
+      <button class="btn btn-green btn-sm" onclick="installApp()">ติดตั้ง</button>
+      <button class="btn btn-ghost btn-sm" onclick="dismissInstall()">✕</button>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- PLOT LIST -->
+<div class="screen" id="plot-list">
+  <div class="page-scroll">
+    <div class="hdr hdr-teal" style="padding-bottom:22px;">
+      <div class="hdr-row">
+        <button class="back-btn" onclick="goback()">←</button>
+        <div class="hdr-title">แปลงสวนของฉัน</div>
+        <button class="icon-btn" onclick="openModal('m-add-plot')">＋</button>
+      </div>
+    </div>
+    <div class="sp-sm"></div>
+    <div class="plot-card" onclick="goto('plot-detail')">
+      <div class="plot-head"><div><div class="plot-name">🌴 แปลง A</div><div class="plot-loc">📍 ต.ควนโส อ.ควนเนียง</div></div><span class="chip chip-green">ปกติ</span></div>
+      <div class="plot-stats">
+        <div class="plot-stat"><div class="ps-val">12.5</div><div class="ps-lbl">ไร่</div></div>
+        <div class="plot-stat"><div class="ps-val">180</div><div class="ps-lbl">ต้น</div></div>
+        <div class="plot-stat"><div class="ps-val">8</div><div class="ps-lbl">ปีอายุ</div></div>
+      </div>
+    </div>
+    <div class="plot-card gold">
+      <div class="plot-head"><div><div class="plot-name">🌴 แปลง B</div><div class="plot-loc">📍 ต.ควนโส อ.ควนเนียง</div></div><span class="chip chip-gold">ต้องดูแล</span></div>
+      <div class="plot-stats">
+        <div class="plot-stat"><div class="ps-val">8.0</div><div class="ps-lbl">ไร่</div></div>
+        <div class="plot-stat"><div class="ps-val">112</div><div class="ps-lbl">ต้น</div></div>
+        <div class="plot-stat"><div class="ps-val">5</div><div class="ps-lbl">ปีอายุ</div></div>
+      </div>
+    </div>
+    <div class="plot-card teal">
+      <div class="plot-head"><div><div class="plot-name">🌴 แปลง C</div><div class="plot-loc">📍 ต.รัตภูมิ อ.รัตภูมิ</div></div><span class="chip chip-green">ปกติ</span></div>
+      <div class="plot-stats">
+        <div class="plot-stat"><div class="ps-val">6.5</div><div class="ps-lbl">ไร่</div></div>
+        <div class="plot-stat"><div class="ps-val">90</div><div class="ps-lbl">ต้น</div></div>
+        <div class="plot-stat"><div class="ps-val">6</div><div class="ps-lbl">ปีอายุ</div></div>
+      </div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <button class="fab fab-green" onclick="openModal('m-add-plot')">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- PLOT DETAIL -->
+<div class="screen" id="plot-detail">
+  <div class="page-scroll">
+    <div class="hdr hdr-teal" style="padding-bottom:44px;">
+      <div class="hdr-row" style="margin-bottom:14px;">
+        <button class="back-btn" onclick="goback()">←</button>
+        <span class="chip" style="background:rgba(255,255,255,.2);color:#fff;font-size:12px;">🌴 ปกติ</span>
+      </div>
+      <div style="font-family:'Prompt',sans-serif;font-size:23px;font-weight:800;color:#fff;position:relative;z-index:2;">แปลงสวน A</div>
+      <div class="hdr-sub">📍 ต.ควนโส อ.ควนเนียง จ.สงขลา</div>
+    </div>
+    <div class="info-overlay">
+      <div class="info-tile"><div class="it-lbl">พื้นที่</div><div class="it-val">12.5 <span>ไร่</span></div><div class="it-sub">เนื้อที่เพาะปลูก</div></div>
+      <div class="info-tile"><div class="it-lbl">จำนวนต้น</div><div class="it-val">180 <span>ต้น</span></div><div class="it-sub">ปาล์มเทเนรา</div></div>
+      <div class="info-tile"><div class="it-lbl">อายุปาล์ม</div><div class="it-val">8 <span>ปี</span></div><div class="it-sub">ปลูก ปี 2560</div></div>
+      <div class="info-tile"><div class="it-lbl">ผลผลิตล่าสุด</div><div class="it-val">850 <span>กก.</span></div><div class="it-sub">6 มี.ค. 2568</div></div>
+    </div>
+    <div class="tab-strip">
+      <button class="tab on" data-tab-class="on" onclick="switchTab(this,'plot-tab','pt-harvest')">ผลผลิต</button>
+      <button class="tab" data-tab-class="on" onclick="switchTab(this,'plot-tab','pt-care')">ดูแลสวน</button>
+      <button class="tab" data-tab-class="on" onclick="switchTab(this,'plot-tab','pt-fertilizer')">ปุ๋ย</button>
+    </div>
+    <!-- Tab: Harvest -->
+    <div id="pt-harvest" class="plot-tab">
+      <div style="padding:0 16px 14px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span style="font-size:13px;font-weight:700;color:var(--text);">ผลผลิต 6 เดือนล่าสุด</span><span class="chip chip-green" style="font-size:10px;">กก.</span></div>
+          <div class="bar-chart">
+            <div class="bc-group"><div class="bc-bar" style="height:55px;background:var(--g-pale);"></div><div class="bc-lbl">ต.ค.</div></div>
+            <div class="bc-group"><div class="bc-bar" style="height:70px;background:var(--g-pale);"></div><div class="bc-lbl">พ.ย.</div></div>
+            <div class="bc-group"><div class="bc-bar" style="height:45px;background:var(--g-pale);"></div><div class="bc-lbl">ธ.ค.</div></div>
+            <div class="bc-group"><div class="bc-bar" style="height:62px;background:var(--g-pale);"></div><div class="bc-lbl">ม.ค.</div></div>
+            <div class="bc-group"><div class="bc-bar" style="height:57px;background:var(--g-pale);"></div><div class="bc-lbl">ก.พ.</div></div>
+            <div class="bc-group"><div class="bc-bar" style="height:84px;background:var(--g-mid);"></div><div class="bc-lbl">มี.ค.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sec-hd"><h3>ประวัติการเก็บเกี่ยว</h3></div>
+      <div class="hv"><div class="hv-dot" style="background:var(--gold);"></div><div class="hv-body"><div class="hv-date">6 มีนาคม 2568</div><div class="hv-sub">สหกรณ์ควนโส · 7.80 ฿/กก.</div></div><div style="text-align:right;"><div class="hv-qty">850</div><div class="hv-unit">กก.</div></div></div>
+      <div class="hv"><div class="hv-dot" style="background:var(--g-light);"></div><div class="hv-body"><div class="hv-date">10 กุมภาพันธ์ 2568</div><div class="hv-sub">ร้านปาล์มทิพย์ · 7.60 ฿/กก.</div></div><div style="text-align:right;"><div class="hv-qty">720</div><div class="hv-unit">กก.</div></div></div>
+      <div class="hv"><div class="hv-dot" style="background:var(--g-light);"></div><div class="hv-body"><div class="hv-date">5 มกราคม 2568</div><div class="hv-sub">สหกรณ์ควนโส · 7.40 ฿/กก.</div></div><div style="text-align:right;"><div class="hv-qty">680</div><div class="hv-unit">กก.</div></div></div>
+    </div>
+    <!-- Tab: Care -->
+    <div id="pt-care" class="plot-tab" style="display:none;">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#e8f8ef;">🌿</div><div class="tl-line"></div></div><div class="tl-card"><div class="tl-name">ใส่ปุ๋ยสูตร 15-15-15</div><div class="tl-detail">ปริมาณ: 2 กก./ต้น · 180 ต้น<br>ผู้ดำเนินการ: นายธนภัทร</div><div class="tl-footer"><span class="chip chip-green" style="font-size:10px;">✓ เสร็จสิ้น</span><span class="tl-date">5 มี.ค. 2568</span></div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#fff8e6;">✂️</div><div class="tl-line"></div></div><div class="tl-card gold"><div class="tl-name">ตัดแต่งทางใบ</div><div class="tl-detail">180 ต้น · ใช้เวลา 2 วัน<br>ค่าจ้าง: 1,200 บาท</div><div class="tl-footer"><span class="chip chip-green" style="font-size:10px;">✓ เสร็จสิ้น</span><span class="tl-date">28 ก.พ. 2568</span></div></div></div>
+        <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#e6fff8;">🌱</div></div><div class="tl-card"><div class="tl-name">กำจัดวัชพืช</div><div class="tl-detail">12.5 ไร่ · พาราควอต 300 มล./ไร่</div><div class="tl-footer"><span class="chip chip-green" style="font-size:10px;">✓ เสร็จสิ้น</span><span class="tl-date">20 ก.พ. 2568</span></div></div></div>
+      </div>
+    </div>
+    <!-- Tab: Fertilizer -->
+    <div id="pt-fertilizer" class="plot-tab" style="display:none;">
+      <div style="padding:0 16px;">
+        <div class="card" style="margin-bottom:12px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">🧪 รอบปุ๋ยถัดไป</div>
+          <div style="background:#e8f8ef;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-size:13px;font-weight:700;color:var(--g-dark);">สูตร 13-13-21</div><div style="font-size:11px;color:#777;margin-top:3px;">ต้นเมษายน 2568</div></div>
+            <span class="chip chip-grey">⏳ รอดำเนินการ</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">📋 ประวัติการใส่ปุ๋ย</div>
+          <div style="font-size:12px;color:#666;line-height:2.2;">• 5 มี.ค. 68 — สูตร 15-15-15 (360 กก.)<br>• 10 ม.ค. 68 — สูตร 12-12-17 (360 กก.)<br>• 10 พ.ย. 67 — สูตร 15-15-15 (360 กก.)</div>
+        </div>
+      </div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <button class="fab fab-green" onclick="openModal('m-add-harvest')">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- CARE LOG -->
+<div class="screen" id="care-log">
+  <div class="page-scroll">
+    <div class="hdr hdr-green" style="padding-bottom:22px;">
+      <div class="hdr-row">
+        <button class="back-btn" onclick="goback()">←</button>
+        <div class="hdr-title">บันทึกการดูแลสวน</div>
+        <button class="icon-btn" onclick="openModal('m-add-care')">＋</button>
+      </div>
+      <div class="hdr-sub" style="margin-top:8px;">แปลง A — มีนาคม 2568</div>
+    </div>
+    <div class="filters" style="margin-top:12px;">
+      <button class="f-btn on" data-on="on">ทั้งหมด</button>
+      <button class="f-btn" data-on="on">ใส่ปุ๋ย</button>
+      <button class="f-btn" data-on="on">กำจัดวัชพืช</button>
+      <button class="f-btn" data-on="on">ตัดแต่งทาง</button>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#e8f8ef;">🌿</div><div class="tl-line"></div></div><div class="tl-card"><div class="tl-name">ใส่ปุ๋ยสูตร 15-15-15</div><div class="tl-detail">ปริมาณ: 2 กก./ต้น · 180 ต้น · ค่าปุ๋ย 1,960 ฿<br>ผู้ดำเนินการ: นายธนภัทร</div><div class="tl-footer"><span class="chip chip-green" style="font-size:10px;">✓ เสร็จสิ้น</span><span class="tl-date">5 มี.ค. 2568</span></div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#fff8e6;">✂️</div><div class="tl-line"></div></div><div class="tl-card gold"><div class="tl-name">ตัดแต่งทางใบ</div><div class="tl-detail">180 ต้น · 2 วัน · ค่าจ้างแรงงาน 1,200 บาท</div><div class="tl-footer"><span class="chip chip-green" style="font-size:10px;">✓ เสร็จสิ้น</span><span class="tl-date">28 ก.พ. 2568</span></div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#e6fff8;">🌱</div><div class="tl-line"></div></div><div class="tl-card teal"><div class="tl-name">กำจัดวัชพืช</div><div class="tl-detail">12.5 ไร่ · พาราควอต 300 มล./ไร่ · ค่าสาร 540 บาท</div><div class="tl-footer"><span class="chip chip-green" style="font-size:10px;">✓ เสร็จสิ้น</span><span class="tl-date">20 ก.พ. 2568</span></div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot" style="background:#f5f5f5;">📅</div></div><div class="tl-card dim"><div class="tl-name" style="color:#aaa;">ใส่ปุ๋ยครั้งถัดไป (แผน)</div><div class="tl-detail" style="color:#ccc;">กำหนด: ต้นเมษายน 2568 · สูตร 13-13-21</div><div class="tl-footer"><span class="chip chip-grey" style="font-size:10px;">⏳ รอดำเนินการ</span></div></div></div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <button class="fab fab-green" onclick="openModal('m-add-care')">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- HARVEST -->
+<div class="screen" id="harvest">
+  <div class="page-scroll">
+    <div class="hdr hdr-green" style="padding-bottom:22px;">
+      <div class="hdr-row">
+        <button class="back-btn" onclick="goback()">←</button>
+        <div class="hdr-title">บันทึกผลผลิต</div>
+        <button class="icon-btn" onclick="openModal('m-add-harvest')">＋</button>
+      </div>
+    </div>
+    <div class="sp-sm"></div>
+    <div style="padding:0 16px 14px;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:14px;">📊 สรุปผลผลิต มีนาคม 2568</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;">
+          <div style="background:var(--surface);border-radius:12px;padding:12px;"><div class="stat-val" style="font-size:20px;">2,450</div><div class="stat-lbl">กก. รวม</div></div>
+          <div style="background:var(--surface);border-radius:12px;padding:12px;border-left:1px solid #eee;border-right:1px solid #eee;"><div class="stat-val" style="font-size:20px;">3</div><div class="stat-lbl">ครั้งที่เก็บ</div></div>
+          <div style="background:var(--surface);border-radius:12px;padding:12px;"><div class="stat-val" style="font-size:20px;">7.80</div><div class="stat-lbl">ราคาเฉลี่ย ฿</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-hd"><h3>รายการเก็บเกี่ยว</h3><a>กรองตามแปลง ▼</a></div>
+    <div class="hv"><div class="hv-dot" style="background:var(--gold);"></div><div class="hv-body"><div class="hv-date">6 มีนาคม 2568 · แปลง A</div><div class="hv-sub">สหกรณ์ควนโส · 7.80 ฿/กก. → 6,630 ฿</div></div><div style="text-align:right;"><div class="hv-qty">850</div><div class="hv-unit">กก.</div></div></div>
+    <div class="hv"><div class="hv-dot" style="background:var(--g-mid);"></div><div class="hv-body"><div class="hv-date">4 มีนาคม 2568 · แปลง B</div><div class="hv-sub">ร้านปาล์มทิพย์ · 7.80 ฿/กก. → 8,580 ฿</div></div><div style="text-align:right;"><div class="hv-qty">1,100</div><div class="hv-unit">กก.</div></div></div>
+    <div class="hv"><div class="hv-dot" style="background:var(--g-light);"></div><div class="hv-body"><div class="hv-date">2 มีนาคม 2568 · แปลง C</div><div class="hv-sub">สหกรณ์ควนโส · 7.80 ฿/กก. → 3,900 ฿</div></div><div style="text-align:right;"><div class="hv-qty">500</div><div class="hv-unit">กก.</div></div></div>
+    <div class="sp"></div>
+  </div>
+  <button class="fab fab-green" onclick="openModal('m-add-harvest')">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- SHOP LIST (farmer view) -->
+<div class="screen" id="shop-list">
+  <div class="page-scroll">
+    <div class="hdr hdr-green" style="padding-bottom:22px;">
+      <div class="hdr-row">
+        <button class="back-btn" onclick="goback()">←</button>
+        <div class="hdr-title">ราคารับซื้อวันนี้</div>
+        <button class="icon-btn">🔍</button>
+      </div>
+    </div>
+    <div class="sp-sm"></div>
+    <div class="shop-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;">🏪 สหกรณ์ควนโส</div><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">📍 ต.ควนโส อ.ควนเนียง</div></div>
+        <div style="display:flex;align-items:center;gap:6px;"><div class="dot dot-on"></div><span style="font-size:11px;color:var(--g-mid);font-weight:600;">เปิดอยู่</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div><div style="font-size:11px;color:var(--text-muted);">ราคาวันนี้</div><div style="font-family:'Prompt',sans-serif;font-size:26px;font-weight:800;color:var(--g-dark);">7.80 <span style="font-size:14px;font-weight:400;color:var(--text-muted);">฿/กก.</span></div></div>
+        <div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:var(--g-mid);">▲ +0.20 จากเมื่อวาน</div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">📞 074-123-456</div></div>
+      </div>
+    </div>
+    <div class="shop-card" style="border-left-color:var(--g-light);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div><div style="font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;">🏪 ร้านปาล์มทิพย์</div><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">📍 ต.รัตภูมิ อ.รัตภูมิ</div></div>
+        <div style="display:flex;align-items:center;gap:6px;"><div class="dot dot-on"></div><span style="font-size:11px;color:var(--g-mid);font-weight:600;">เปิดอยู่</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div><div style="font-size:11px;color:var(--text-muted);">ราคาวันนี้</div><div style="font-family:'Prompt',sans-serif;font-size:26px;font-weight:800;color:var(--g-dark);">7.75 <span style="font-size:14px;font-weight:400;color:var(--text-muted);">฿/กก.</span></div></div>
+        <div style="text-align:right;"><div style="font-size:12px;color:var(--text-muted);">= เท่าเดิม</div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;">📞 074-234-567</div></div>
+      </div>
+    </div>
+    <div class="shop-card" style="border-left-color:#ddd;opacity:.6;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div><div style="font-family:'Prompt',sans-serif;font-size:15px;font-weight:700;">🏪 ปาล์มสด กิจเจริญ</div><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">📍 อ.หาดใหญ่ จ.สงขลา</div></div>
+        <div style="display:flex;align-items:center;gap:6px;"><div class="dot dot-off"></div><span style="font-size:11px;color:var(--text-muted);font-weight:600;">ปิด</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);">ราคาล่าสุด: 7.70 ฿/กก. · ปิดวันนี้</div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- INCOME / EXPENSE -->
+<div class="screen" id="income">
+  <div class="page-scroll">
+    <div class="hdr hdr-green" style="padding-bottom:24px;">
+      <div class="hdr-row">
+        <button class="back-btn" onclick="goback()">←</button>
+        <div class="hdr-title">รายรับ-รายจ่าย</div>
+        <button class="icon-btn" onclick="openModal('m-add-income')">＋</button>
+      </div>
+      <div class="hdr-sub" style="margin-top:6px;">มีนาคม 2568</div>
+      <div class="balance-banner">
+        <div><div style="font-size:11px;color:rgba(255,255,255,.65);">ยอดคงเหลือสุทธิ</div><div style="font-family:'Prompt',sans-serif;font-size:27px;font-weight:800;color:#fff;">+13,850 <span style="font-size:14px;opacity:.65;">บาท</span></div></div>
+        <div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:#a5d6a7;">รายรับ ▲ 18,200</div><div style="font-size:12px;font-weight:700;color:#ef9a9a;margin-top:5px;">รายจ่าย ▼ 4,350</div></div>
+      </div>
+    </div>
+    <div class="tab-strip" style="margin-top:14px;">
+      <button class="tab on inc-tab-btn" id="tab-btn-inc" data-tab-class="on" onclick="setIncTab('inc')">💵 รายรับ</button>
+      <button class="tab inc-tab-btn" id="tab-btn-exp" data-tab-class="on" onclick="setIncTab('exp')">💸 รายจ่าย</button>
+    </div>
+    <div id="inc-body">
+      <div class="tx"><div class="tx-ico" style="background:#e8f8ef;">📦</div><div class="tx-body"><div class="tx-name">ขายผลผลิต — แปลง A</div><div class="tx-sub">สหกรณ์ควนโส · 850 กก.</div><div class="tx-date">6 มี.ค. 2568</div></div><div class="tx-amt"><div class="tx-val inc">+6,630</div><div class="tx-unit">บาท</div></div></div>
+      <div class="tx"><div class="tx-ico" style="background:#e8f8ef;">📦</div><div class="tx-body"><div class="tx-name">ขายผลผลิต — แปลง B</div><div class="tx-sub">ร้านปาล์มทิพย์ · 1,100 กก.</div><div class="tx-date">4 มี.ค. 2568</div></div><div class="tx-amt"><div class="tx-val inc">+8,580</div><div class="tx-unit">บาท</div></div></div>
+      <div class="tx"><div class="tx-ico" style="background:#e8f8ef;">📦</div><div class="tx-body"><div class="tx-name">ขายผลผลิต — แปลง C</div><div class="tx-sub">สหกรณ์ควนโส · 500 กก.</div><div class="tx-date">2 มี.ค. 2568</div></div><div class="tx-amt"><div class="tx-val inc">+3,900</div><div class="tx-unit">บาท</div></div></div>
+      <div style="margin:4px 16px 14px;background:#e8f8ef;border-radius:13px;padding:13px 16px;display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;color:var(--g-mid);">รวมรายรับ</span><span style="font-family:'Prompt',sans-serif;font-size:15px;font-weight:800;color:var(--g-dark);">18,200 ฿</span></div>
+    </div>
+    <div id="exp-body" style="display:none;">
+      <div class="exp-pills">
+        <div class="exp-pill"><div class="ep-lbl">🧪 ปุ๋ย</div><div class="ep-val">1,960 ฿</div></div>
+        <div class="exp-pill"><div class="ep-lbl">👷 แรงงาน</div><div class="ep-val">1,200 ฿</div></div>
+        <div class="exp-pill"><div class="ep-lbl">🚛 ขนส่ง</div><div class="ep-val">652 ฿</div></div>
+        <div class="exp-pill"><div class="ep-lbl">🌿 สารเคมี</div><div class="ep-val">538 ฿</div></div>
+      </div>
+      <div class="tx exp"><div class="tx-ico" style="background:#fce4ec;">🧪</div><div class="tx-body"><div class="tx-name">ซื้อปุ๋ยสูตร 15-15-15</div><div class="tx-sub">360 กก. · ร้านเกษตรควนโส</div><div class="tx-date">5 มี.ค. 2568</div></div><div class="tx-amt"><div class="tx-val exp">-1,960</div><div class="tx-unit">บาท</div></div></div>
+      <div class="tx exp"><div class="tx-ico" style="background:#fce4ec;">👷</div><div class="tx-body"><div class="tx-name">ค่าจ้างตัดแต่งทางใบ</div><div class="tx-sub">2 คน · 2 วัน</div><div class="tx-date">28 ก.พ. 2568</div></div><div class="tx-amt"><div class="tx-val exp">-1,200</div><div class="tx-unit">บาท</div></div></div>
+      <div class="tx exp"><div class="tx-ico" style="background:#fce4ec;">🚛</div><div class="tx-body"><div class="tx-name">ค่าขนส่งผลผลิต</div><div class="tx-sub">แปลง A+B → สหกรณ์</div><div class="tx-date">6 มี.ค. 2568</div></div><div class="tx-amt"><div class="tx-val exp">-652</div><div class="tx-unit">บาท</div></div></div>
+      <div class="tx exp"><div class="tx-ico" style="background:#fce4ec;">🌿</div><div class="tx-body"><div class="tx-name">ซื้อสารกำจัดวัชพืช</div><div class="tx-sub">พาราควอต 3.75 ล.</div><div class="tx-date">20 ก.พ. 2568</div></div><div class="tx-amt"><div class="tx-val exp">-538</div><div class="tx-unit">บาท</div></div></div>
+      <div style="margin:4px 16px 14px;background:var(--red-pale);border-radius:13px;padding:13px 16px;display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;color:var(--red);">รวมรายจ่าย</span><span style="font-family:'Prompt',sans-serif;font-size:15px;font-weight:800;color:var(--red);">-4,350 ฿</span></div>
+    </div>
+    <div style="padding:0 16px;"><button class="btn btn-green" onclick="showToast('📄 ส่งออก PDF เรียบร้อย')">📄 ส่งออกรายงาน PDF</button></div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- REPORT -->
+<div class="screen" id="report">
+  <div class="page-scroll">
+    <div class="hdr hdr-green" style="padding-bottom:22px;">
+      <div class="hdr-row">
+        <button class="back-btn" onclick="goback()">←</button>
+        <div class="hdr-title">📊 รายงานสรุป</div>
+        <div style="background:rgba(255,255,255,.18);border-radius:10px;padding:7px 14px;font-size:12px;color:#fff;font-weight:600;">มี.ค. 68</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;position:relative;z-index:2;">
+        <div style="padding:7px 16px;border-radius:10px;background:rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.55);font-weight:600;">สัปดาห์</div>
+        <div style="padding:7px 16px;border-radius:10px;background:var(--g-light);font-size:12px;color:#fff;font-weight:600;">เดือน</div>
+        <div style="padding:7px 16px;border-radius:10px;background:rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.55);font-weight:600;">ปี</div>
+      </div>
+    </div>
+    <div class="sp-sm"></div>
+    <div class="sum-grid">
+      <div class="sum-card"><div class="sum-icon">📦</div><div class="sum-lbl">ผลผลิตรวม</div><div class="sum-val">2,450 <span>กก.</span></div><div class="sum-chg chg-up">▲ +12% จากเดือนก่อน</div></div>
+      <div class="sum-card"><div class="sum-icon">💵</div><div class="sum-lbl">รายรับสุทธิ</div><div class="sum-val">18,200 <span>฿</span></div><div class="sum-chg chg-up">▲ +8%</div></div>
+      <div class="sum-card"><div class="sum-icon">💸</div><div class="sum-lbl">ค่าใช้จ่าย</div><div class="sum-val">4,350 <span>฿</span></div><div class="sum-chg chg-dn">▲ +3%</div></div>
+      <div class="sum-card"><div class="sum-icon">📈</div><div class="sum-lbl">กำไรสุทธิ</div><div class="sum-val">13,850 <span>฿</span></div><div class="sum-chg chg-up">▲ +10%</div></div>
+    </div>
+    <div style="padding:0 16px 14px;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:14px;">ผลผลิตรายแปลง</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>แปลง A</span><span style="font-weight:700;">850 กก. (34.7%)</span></div><div class="prog"><div class="prog-fill" style="background:var(--g-mid);width:35%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>แปลง B</span><span style="font-weight:700;">1,100 กก. (44.9%)</span></div><div class="prog"><div class="prog-fill" style="background:var(--g-light);width:45%;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>แปลง C</span><span style="font-weight:700;">500 กก. (20.4%)</span></div><div class="prog"><div class="prog-fill" style="background:var(--g-pale);width:20%;"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:0 16px 14px;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:14px;">สัดส่วนค่าใช้จ่าย</div>
+        <div class="donut-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#edf5f0" stroke-width="16"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#2d6a4f" stroke-width="16" stroke-dasharray="102 226" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#52b788" stroke-width="16" stroke-dasharray="68 260" stroke-dashoffset="-102" transform="rotate(-90 50 50)"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#d4a017" stroke-width="16" stroke-dasharray="34 294" stroke-dashoffset="-170" transform="rotate(-90 50 50)"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#b7e4c7" stroke-width="16" stroke-dasharray="22 306" stroke-dashoffset="-204" transform="rotate(-90 50 50)"/>
+            <text x="50" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#1a3a2a" font-family="Prompt,sans-serif">4,350</text>
+            <text x="50" y="58" text-anchor="middle" font-size="9" fill="#8ab89a" font-family="Sarabun,sans-serif">บาท</text>
+          </svg>
+          <div style="flex:1;">
+            <div class="legend-item"><div class="legend-dot" style="background:#2d6a4f;"></div><div class="legend-lbl">ค่าปุ๋ย</div><div class="legend-pct">45%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#52b788;"></div><div class="legend-lbl">ค่าแรง</div><div class="legend-pct">30%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#d4a017;"></div><div class="legend-lbl">ขนส่ง</div><div class="legend-pct">15%</div></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#b7e4c7;"></div><div class="legend-lbl">อื่นๆ</div><div class="legend-pct">10%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- FARMER PROFILE -->
+<div class="screen" id="farmer-profile">
+  <div class="page-scroll">
+    <div class="hdr hdr-green profile-hero">
+      <div class="profile-av">🧑‍🌾</div>
+      <div style="font-family:'Prompt',sans-serif;font-size:19px;font-weight:800;color:#fff;">นายธนภัทร ชูประเสริฐ</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:4px;">รหัส: 6610210624 · เกษตรกร</div>
+    </div>
+    <div style="margin:-26px 16px 0;position:relative;z-index:5;">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;">ข้อมูลส่วนตัว</div>
+        <div style="font-size:13px;line-height:2.4;color:#555;">
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">ชื่อ-สกุล</span><span style="font-weight:600;">นายธนภัทร ชูประเสริฐ</span></div>
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">เลขบัตร</span><span style="font-weight:600;">1-9014-XXXXX-XX-X</span></div>
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">เบอร์โทร</span><span style="font-weight:600;">08X-XXX-XXXX</span></div>
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">ที่อยู่</span><span style="font-weight:600;">ต.ควนโส อ.ควนเนียง สงขลา</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;">สถิติภาพรวม</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;">
+          <div style="background:var(--surface);border-radius:12px;padding:12px;"><div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:var(--g-dark);">3</div><div style="font-size:10px;color:var(--text-muted);">แปลงสวน</div></div>
+          <div style="background:var(--surface);border-radius:12px;padding:12px;"><div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:var(--g-dark);">27</div><div style="font-size:10px;color:var(--text-muted);">ไร่รวม</div></div>
+          <div style="background:var(--surface);border-radius:12px;padding:12px;"><div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:var(--g-dark);">382</div><div style="font-size:10px;color:var(--text-muted);">ต้นรวม</div></div>
+        </div>
+      </div>
+      <button class="btn btn-danger" onclick="logout()">🚪 ออกจากระบบ</button>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'farmer-home','')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'plot-list','')"><span class="nav-icon">🗺️</span><span class="nav-indicator"></span><span class="nav-label">แปลงสวน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'income','')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">รายรับ-จ่าย</span></button>
+    <button class="nav-btn" onclick="navGo(this,'report','')"><span class="nav-icon">📊</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn active" onclick="navGo(this,'farmer-profile','')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SHOP SCREENS
+══════════════════════════════════════════════════════════ -->
+
+<!-- SHOP HOME -->
+<div class="screen" id="shop-home">
+  <div class="page-scroll">
+    <div class="hdr hdr-brown" style="padding-bottom:24px;">
+      <div class="hdr-row" style="margin-bottom:14px;">
+        <div><div style="font-family:'Prompt',sans-serif;font-size:17px;font-weight:700;color:#fff;">🏪 สหกรณ์ควนโส</div><div style="display:flex;align-items:center;gap:6px;margin-top:4px;"><div class="dot dot-on"></div><span style="font-size:12px;color:rgba(255,255,255,.7);">เปิดรับซื้ออยู่</span></div></div>
+        <button class="icon-btn" onclick="goto('shop-settings')">⚙️</button>
+      </div>
+      <div class="price-hero">
+        <div><div class="price-sub">ราคารับซื้อวันนี้</div><div class="price-big">7.80 <span style="font-size:14px;font-weight:400;color:rgba(255,255,255,.6);">฿/กก.</span></div></div>
+        <div style="text-align:right;"><div style="font-size:14px;font-weight:700;color:#69f0ae;">▲ +0.20</div><div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:4px;">อัพเดต 08:00 น.</div><button class="btn btn-ghost btn-sm" style="margin-top:8px;background:rgba(255,255,255,.2);color:#fff;" onclick="goto('shop-price')">แก้ไขราคา</button></div>
+      </div>
+    </div>
+    <div style="padding:14px 16px;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;color:var(--brown);margin-bottom:12px;">ประวัติราคา 7 วัน</div>
+        <div class="mini-bars">
+          <div class="mb" style="height:32px;background:#f4deb3;"></div>
+          <div class="mb" style="height:28px;background:#f4deb3;"></div>
+          <div class="mb" style="height:38px;background:#f4deb3;"></div>
+          <div class="mb" style="height:26px;background:#f4deb3;"></div>
+          <div class="mb" style="height:35px;background:#f4deb3;"></div>
+          <div class="mb" style="height:32px;background:#f4deb3;"></div>
+          <div class="mb" style="height:48px;background:var(--gold);"></div>
+        </div>
+        <div class="mb-labels"><div class="mb-lbl">จ</div><div class="mb-lbl">อ</div><div class="mb-lbl">พ</div><div class="mb-lbl">พฤ</div><div class="mb-lbl">ศ</div><div class="mb-lbl">ส</div><div class="mb-lbl" style="color:var(--gold);font-weight:700;">อา</div></div>
+      </div>
+    </div>
+    <div class="sec-hd"><h3>รายการรับซื้อวันนี้</h3><a onclick="openModal('m-add-purchase')">+ บันทึกใหม่</a></div>
+    <div class="pr"><div class="pr-av">🧑‍🌾</div><div class="pr-body"><div class="pr-name">นายธนภัทร ชูประเสริฐ</div><div class="pr-detail">แปลง A · 09:30 น.</div></div><div class="pr-right"><div class="pr-kg">850 กก.</div><div class="pr-price">6,630 บาท</div></div></div>
+    <div class="pr"><div class="pr-av">👩‍🌾</div><div class="pr-body"><div class="pr-name">นางสาวมาลี สวนดี</div><div class="pr-detail">แปลง C · 11:15 น.</div></div><div class="pr-right"><div class="pr-kg">1,200 กก.</div><div class="pr-price">9,360 บาท</div></div></div>
+    <div class="pr"><div class="pr-av">🧑‍🌾</div><div class="pr-body"><div class="pr-name">นายอาหมัด แวดอแม</div><div class="pr-detail">แปลง B · 13:00 น.</div></div><div class="pr-right"><div class="pr-kg">640 กก.</div><div class="pr-price">4,992 บาท</div></div></div>
+    <div class="sum-strip"><div><div style="font-size:12px;font-weight:700;color:var(--brown);">รวมวันนี้ · 3 รายการ</div></div><div style="font-family:'Prompt',sans-serif;font-size:14px;font-weight:800;color:var(--brown-l);">2,690 กก. · 20,982 ฿</div></div>
+    <div class="sp"></div>
+  </div>
+  <button class="fab fab-brown" onclick="openModal('m-add-purchase')">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn active-brown" onclick="navGo(this,'shop-home','brown')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-price','brown')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">ราคา</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-report','brown')"><span class="nav-icon">📋</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-profile','brown')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- SHOP PRICE -->
+<div class="screen" id="shop-price">
+  <div class="page-scroll">
+    <div class="hdr hdr-brown" style="padding-bottom:22px;">
+      <div class="hdr-row"><button class="back-btn" onclick="goback()">←</button><div class="hdr-title">กำหนดราคารับซื้อ</div></div>
+      <div style="margin-top:12px;background:rgba(255,255,255,.12);border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+        <div><div style="font-size:11px;color:rgba(255,255,255,.65);">ราคาปัจจุบัน</div><div style="font-family:'Prompt',sans-serif;font-size:26px;font-weight:800;color:var(--gold-l);">7.80 <span style="font-size:13px;font-weight:400;color:rgba(255,255,255,.6);">฿/กก.</span></div></div>
+        <div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:#69f0ae;">▲ +0.20</div><div style="font-size:10px;color:rgba(255,255,255,.5);margin-top:3px;">เมื่อ: 10 มี.ค. 68</div></div>
+      </div>
+    </div>
+    <div style="padding:14px 16px 0;">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;color:var(--brown);margin-bottom:14px;">ตั้งราคาใหม่</div>
+        <div class="field brown"><label>ราคากลาง (฿/กก.)</label><input type="number" step="0.1" value="7.80" style="font-size:22px;font-weight:800;color:var(--brown);text-align:center;"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--brown);margin-bottom:10px;">แยกตามเกรด</div>
+        <div class="grade-row"><div class="grade-body"><div class="grade-name">เกรด A — ผลสุก</div><div class="grade-sub">น้ำหนัก ≥ 15 กก./ทะลาย</div></div><div class="grade-price">8.00 ฿</div></div>
+        <div class="grade-row"><div class="grade-body"><div class="grade-name">เกรด B — ทั่วไป</div><div class="grade-sub">น้ำหนัก 10–14 กก./ทะลาย</div></div><div class="grade-price">7.80 ฿</div></div>
+        <div class="grade-row" style="margin-bottom:0;"><div class="grade-body"><div class="grade-name">เกรด C — คุณภาพต่ำ</div><div class="grade-sub">น้ำหนัก &lt; 10 กก./ทะลาย</div></div><div class="grade-price">6.50 ฿</div></div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div class="field brown" style="margin-bottom:0;"><label>มีผลตั้งแต่</label><input type="date" value="2025-03-10"></div>
+      </div>
+      <button class="btn btn-gold" onclick="showToast('✓ บันทึกราคาเรียบร้อย')">บันทึกราคาใหม่</button>
+      <div class="sp-sm"></div>
+      <div style="font-size:13px;font-weight:700;color:var(--brown);margin:14px 0 10px;">ประวัติการตั้งราคา</div>
+      <div class="ph-row"><div class="ph-date">9 มีนาคม 2568</div><div class="ph-price">7.80 ฿</div><div class="ph-chg" style="color:var(--g-mid);">▲ +0.20</div></div>
+      <div class="ph-row"><div class="ph-date">5 มีนาคม 2568</div><div class="ph-price">7.60 ฿</div><div class="ph-chg" style="color:var(--text-muted);">—</div></div>
+      <div class="ph-row"><div class="ph-date">1 มีนาคม 2568</div><div class="ph-price">7.60 ฿</div><div class="ph-chg" style="color:var(--red);">▼ -0.10</div></div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'shop-home','brown')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn active-brown" onclick="navGo(this,'shop-price','brown')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">ราคา</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-report','brown')"><span class="nav-icon">📋</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-profile','brown')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- SHOP REPORT -->
+<div class="screen" id="shop-report">
+  <div class="page-scroll">
+    <div class="hdr hdr-brown" style="padding-bottom:22px;">
+      <div class="hdr-row"><button class="back-btn" onclick="goback()">←</button><div class="hdr-title">รายงานการรับซื้อ</div></div>
+      <div style="display:flex;gap:8px;margin-top:12px;position:relative;z-index:2;">
+        <div style="padding:7px 16px;border-radius:10px;background:rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.55);font-weight:600;">สัปดาห์</div>
+        <div style="padding:7px 16px;border-radius:10px;background:var(--gold);font-size:12px;color:#fff;font-weight:600;">เดือน</div>
+        <div style="padding:7px 16px;border-radius:10px;background:rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.55);font-weight:600;">ปี</div>
+      </div>
+    </div>
+    <div class="sp-sm"></div>
+    <div class="sum-grid">
+      <div class="sum-card"><div class="sum-icon">⚖️</div><div class="sum-lbl">ปริมาณรับซื้อ</div><div class="sum-val">12,480 <span>กก.</span></div><div class="sum-chg chg-up">▲ +8%</div></div>
+      <div class="sum-card"><div class="sum-icon">💵</div><div class="sum-lbl">ยอดจ่ายรวม</div><div class="sum-val">97,344 <span>฿</span></div><div class="sum-chg chg-up">▲ +10%</div></div>
+      <div class="sum-card"><div class="sum-icon">🧑‍🌾</div><div class="sum-lbl">เกษตรกร</div><div class="sum-val">14 <span>ราย</span></div><div class="sum-chg chg-up">▲ +2 ราย</div></div>
+      <div class="sum-card"><div class="sum-icon">📦</div><div class="sum-lbl">จำนวนรายการ</div><div class="sum-val">38 <span>ครั้ง</span></div><div class="sum-chg chg-up">▲ +5 ครั้ง</div></div>
+    </div>
+    <div style="padding:0 16px 14px;">
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;color:var(--brown);margin-bottom:14px;">ปริมาณรับซื้อรายวัน</div>
+        <div class="bar-chart">
+          <div class="bc-group"><div class="bc-bar" style="height:45px;background:#f4deb3;"></div><div class="bc-lbl">4</div></div>
+          <div class="bc-group"><div class="bc-bar" style="height:60px;background:#f4deb3;"></div><div class="bc-lbl">5</div></div>
+          <div class="bc-group"><div class="bc-bar" style="height:38px;background:#f4deb3;"></div><div class="bc-lbl">6</div></div>
+          <div class="bc-group"><div class="bc-bar" style="height:55px;background:#f4deb3;"></div><div class="bc-lbl">7</div></div>
+          <div class="bc-group"><div class="bc-bar" style="height:42px;background:#f4deb3;"></div><div class="bc-lbl">8</div></div>
+          <div class="bc-group"><div class="bc-bar" style="height:74px;background:var(--gold);"></div><div class="bc-lbl">9</div></div>
+          <div class="bc-group"><div class="bc-bar" style="height:84px;background:var(--gold);"></div><div class="bc-lbl">10</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-hd"><h3>เกษตรกรรายใหญ่</h3></div>
+    <div class="pr"><div class="pr-av">👩‍🌾</div><div class="pr-body"><div class="pr-name">นางสาวมาลี สวนดี</div><div class="pr-detail">รวมเดือนนี้ 5 ครั้ง</div></div><div class="pr-right"><div class="pr-kg">3,200 กก.</div><div class="pr-price">24,960 บาท</div></div></div>
+    <div class="pr"><div class="pr-av">🧑‍🌾</div><div class="pr-body"><div class="pr-name">นายธนภัทร ชูประเสริฐ</div><div class="pr-detail">รวมเดือนนี้ 3 ครั้ง</div></div><div class="pr-right"><div class="pr-kg">2,450 กก.</div><div class="pr-price">19,110 บาท</div></div></div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'shop-home','brown')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-price','brown')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">ราคา</span></button>
+    <button class="nav-btn active-brown" onclick="navGo(this,'shop-report','brown')"><span class="nav-icon">📋</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-profile','brown')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- SHOP PROFILE -->
+<div class="screen" id="shop-profile">
+  <div class="page-scroll">
+    <div class="hdr hdr-brown profile-hero">
+      <div class="profile-av">🏪</div>
+      <div style="font-family:'Prompt',sans-serif;font-size:19px;font-weight:800;color:#fff;">สหกรณ์ควนโส</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:4px;">ร้านรับซื้อปาล์มน้ำมัน</div>
+    </div>
+    <div style="margin:-26px 16px 0;position:relative;z-index:5;">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;">ข้อมูลร้าน</div>
+        <div style="font-size:13px;line-height:2.4;color:#555;">
+          <div style="display:flex;"><span style="width:90px;color:var(--text-muted);">ชื่อร้าน</span><span style="font-weight:600;">สหกรณ์ควนโส</span></div>
+          <div style="display:flex;"><span style="width:90px;color:var(--text-muted);">ที่ตั้ง</span><span style="font-weight:600;">ต.ควนโส อ.ควนเนียง สงขลา</span></div>
+          <div style="display:flex;"><span style="width:90px;color:var(--text-muted);">โทรศัพท์</span><span style="font-weight:600;">074-123-456</span></div>
+          <div style="display:flex;align-items:center;"><span style="width:90px;color:var(--text-muted);">สถานะ</span><div style="display:flex;align-items:center;gap:6px;"><div class="dot dot-on"></div><span style="font-weight:600;color:var(--g-mid);">เปิดรับซื้ออยู่</span></div></div>
+        </div>
+      </div>
+      <button class="btn btn-danger" onclick="logout()">🚪 ออกจากระบบ</button>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'shop-home','brown')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-price','brown')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">ราคา</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-report','brown')"><span class="nav-icon">📋</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn active-brown" onclick="navGo(this,'shop-profile','brown')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- SHOP SETTINGS (placeholder) -->
+<div class="screen" id="shop-settings">
+  <div class="page-scroll">
+    <div class="hdr hdr-brown" style="padding-bottom:22px;"><div class="hdr-row"><button class="back-btn" onclick="goback()">←</button><div class="hdr-title">ตั้งค่าร้าน</div></div></div>
+    <div style="padding:40px 16px;text-align:center;color:var(--text-muted);"><div style="font-size:52px;margin-bottom:16px;">⚙️</div><div style="font-size:15px;font-weight:600;">ตั้งค่าร้านค้า</div><div style="font-size:12px;margin-top:6px;">อยู่ระหว่างพัฒนา</div></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'shop-home','brown')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-price','brown')"><span class="nav-icon">💰</span><span class="nav-indicator"></span><span class="nav-label">ราคา</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-report','brown')"><span class="nav-icon">📋</span><span class="nav-indicator"></span><span class="nav-label">รายงาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'shop-profile','brown')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ADMIN SCREENS
+══════════════════════════════════════════════════════════ -->
+
+<!-- ADMIN HOME -->
+<div class="screen" id="admin-home">
+  <div class="page-scroll">
+    <div class="hdr hdr-indigo" style="padding-bottom:46px;">
+      <div class="hdr-row" style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:42px;height:42px;background:rgba(255,255,255,.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;">🛡️</div>
+          <div><div style="font-family:'Prompt',sans-serif;font-size:14px;font-weight:700;color:#fff;">ผู้ดูแลระบบ</div><div style="font-size:11px;color:rgba(255,255,255,.6);">Administrator</div></div>
+        </div>
+        <button class="icon-btn">🔔</button>
+      </div>
+      <div style="font-family:'Prompt',sans-serif;font-size:21px;font-weight:800;color:#fff;position:relative;z-index:2;">จัดการระบบ 🖥️</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;position:relative;z-index:2;">10 มีนาคม 2568 · ระบบทำงานปกติ</div>
+    </div>
+    <div class="stats-strip stat-lift">
+      <div class="stat-item"><div class="stat-val" style="color:var(--indigo-m);">24</div><div class="stat-unit">คน</div><div class="stat-lbl">ผู้ใช้งาน</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--indigo-m);">18</div><div class="stat-unit">ราย</div><div class="stat-lbl">เกษตรกร</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--indigo-m);">6</div><div class="stat-unit">ร้าน</div><div class="stat-lbl">ร้านรับซื้อ</div></div>
+    </div>
+    <div class="sp"></div>
+    <div class="sec-hd"><h3>เมนูจัดการระบบ</h3></div>
+    <div style="padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div class="card" style="cursor:pointer;text-align:center;" onclick="goto('admin-users')"><div style="font-size:32px;margin-bottom:8px;">👥</div><div style="font-weight:700;font-size:13px;color:var(--indigo-m);">จัดการผู้ใช้งาน</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">24 บัญชี</div></div>
+      <div class="card" style="cursor:pointer;text-align:center;" onclick="goto('admin-system')"><div style="font-size:32px;margin-bottom:8px;">⚙️</div><div style="font-weight:700;font-size:13px;color:var(--indigo-m);">ระบบ &amp; สำรอง</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">อัพไทม์ 99.9%</div></div>
+      <div class="card" style="cursor:pointer;text-align:center;"><div style="font-size:32px;margin-bottom:8px;">📊</div><div style="font-weight:700;font-size:13px;color:var(--indigo-m);">รายงานระบบ</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">ภาพรวมทั้งหมด</div></div>
+      <div class="card" style="cursor:pointer;text-align:center;"><div style="font-size:32px;margin-bottom:8px;">🔒</div><div style="font-weight:700;font-size:13px;color:var(--indigo-m);">ความปลอดภัย</div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">2FA เปิดแล้ว</div></div>
+    </div>
+    <div class="sec-hd"><h3>กิจกรรมล่าสุด</h3></div>
+    <div style="padding:0 16px;">
+      <div class="log-row normal"><div class="log-title">นายธนภัทร เข้าสู่ระบบ</div><div class="log-detail">10 มี.ค. 2568 · 08:14 น. · 192.168.1.10</div></div>
+      <div class="log-row normal"><div class="log-title">สหกรณ์ควนโส อัพเดตราคา</div><div class="log-detail">10 มี.ค. 2568 · 07:58 น. · 192.168.1.22</div></div>
+      <div class="log-row warn"><div class="log-title">⚠️ นายสมชาย: Login ล้มเหลว 3 ครั้ง</div><div class="log-detail">9 มี.ค. 2568 · 22:31 น. · ระงับบัญชีแล้ว</div></div>
+      <div class="log-row normal"><div class="log-title">✅ ระบบ: สำรองข้อมูลอัตโนมัติ</div><div class="log-detail">10 มี.ค. 2568 · 02:00 น. · สำเร็จ</div></div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn active-indigo" onclick="navGo(this,'admin-home','indigo')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-users','indigo')"><span class="nav-icon">👥</span><span class="nav-indicator"></span><span class="nav-label">ผู้ใช้งาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-system','indigo')"><span class="nav-icon">⚙️</span><span class="nav-indicator"></span><span class="nav-label">ระบบ</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-profile','indigo')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- ADMIN USERS -->
+<div class="screen" id="admin-users">
+  <div class="page-scroll">
+    <div class="hdr hdr-indigo" style="padding-bottom:22px;">
+      <div class="hdr-row"><button class="back-btn" onclick="goback()">←</button><div class="hdr-title">จัดการผู้ใช้งาน</div><button class="icon-btn" onclick="openModal('m-add-user')">＋</button></div>
+      <div style="display:flex;gap:8px;margin-top:12px;position:relative;z-index:2;">
+        <div style="padding:5px 14px;border-radius:20px;background:rgba(255,255,255,.12);font-size:11px;color:rgba(255,255,255,.7);">👥 รวม 24 คน</div>
+        <div style="padding:5px 14px;border-radius:20px;background:rgba(255,255,255,.12);font-size:11px;color:rgba(255,255,255,.7);">🌾 เกษตรกร 18</div>
+        <div style="padding:5px 14px;border-radius:20px;background:var(--indigo-l);font-size:11px;color:#fff;">🏪 ร้าน 6</div>
+      </div>
+    </div>
+    <div class="search-bar"><span>🔍</span><input type="text" placeholder="ค้นหาผู้ใช้งาน..."></div>
+    <div class="filters">
+      <button class="f-btn on-indigo on" data-on="on-indigo">ทั้งหมด</button>
+      <button class="f-btn" data-on="on-indigo">เกษตรกร</button>
+      <button class="f-btn" data-on="on-indigo">ร้านรับซื้อ</button>
+      <button class="f-btn" data-on="on-indigo">ระงับ</button>
+    </div>
+    <div class="row"><div class="row-icon" style="background:var(--indigo-pale);">🧑‍🌾</div><div class="row-body"><div class="row-title">นายธนภัทร ชูประเสริฐ</div><div class="row-sub">เกษตรกร · 3 แปลงสวน</div><div class="row-id">6610210624</div></div><span class="chip chip-green">ใช้งาน</span></div>
+    <div class="row"><div class="row-icon" style="background:var(--indigo-pale);">👩‍🌾</div><div class="row-body"><div class="row-title">นางสาวมาลี สวนดี</div><div class="row-sub">เกษตรกร · 2 แปลงสวน</div><div class="row-id">6610205812</div></div><span class="chip chip-green">ใช้งาน</span></div>
+    <div class="row"><div class="row-icon" style="background:var(--gold-pale);">🏪</div><div class="row-body"><div class="row-title">สหกรณ์ควนโส</div><div class="row-sub">ร้านรับซื้อ · เปิดทำการ</div><div class="row-id">ควนโส, สงขลา</div></div><span class="chip chip-green">ใช้งาน</span></div>
+    <div class="row" style="opacity:.55;"><div class="row-icon" style="background:var(--red-pale);">🧑‍🌾</div><div class="row-body"><div class="row-title" style="color:#aaa;">นายสมชาย ใจดี</div><div class="row-sub" style="color:#ccc;">เกษตรกร · 1 แปลงสวน</div><div class="row-id">6610209944</div></div><span class="chip chip-red">ระงับ</span></div>
+    <div class="row"><div class="row-icon" style="background:var(--gold-pale);">🏪</div><div class="row-body"><div class="row-title">ร้านปาล์มทิพย์</div><div class="row-sub">ร้านรับซื้อ · เปิดทำการ</div><div class="row-id">ควนเนียง, สงขลา</div></div><span class="chip chip-green">ใช้งาน</span></div>
+    <div class="row"><div class="row-icon" style="background:var(--indigo-pale);">🧑‍🌾</div><div class="row-body"><div class="row-title">นายอาหมัด แวดอแม</div><div class="row-sub">เกษตรกร · 2 แปลงสวน</div><div class="row-id">6610207734</div></div><span class="chip chip-green">ใช้งาน</span></div>
+    <div class="sp"></div>
+  </div>
+  <button class="fab fab-indigo" onclick="openModal('m-add-user')">＋</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'admin-home','indigo')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn active-indigo" onclick="navGo(this,'admin-users','indigo')"><span class="nav-icon">👥</span><span class="nav-indicator"></span><span class="nav-label">ผู้ใช้งาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-system','indigo')"><span class="nav-icon">⚙️</span><span class="nav-indicator"></span><span class="nav-label">ระบบ</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-profile','indigo')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- ADMIN SYSTEM -->
+<div class="screen" id="admin-system">
+  <div class="page-scroll">
+    <div class="hdr hdr-indigo" style="padding-bottom:22px;">
+      <div class="hdr-row"><button class="back-btn" onclick="goback()">←</button><div class="hdr-title">⚙️ ระบบ &amp; สำรองข้อมูล</div></div>
+      <div style="display:flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.12);border-radius:12px;padding:9px 14px;position:relative;z-index:2;">
+        <div class="dot dot-on"></div>
+        <span style="font-size:12px;color:#fff;">ระบบทำงานปกติ · อัพไทม์ 99.9% · v2.1.0</span>
+      </div>
+    </div>
+    <div style="padding:14px 16px 0;">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:14px;font-weight:700;color:var(--indigo);margin-bottom:14px;">🗄️ สำรองข้อมูล</div>
+        <div class="backup-box"><span style="font-size:32px;">💾</span><div class="backup-meta"><div class="backup-lbl">การสำรองล่าสุด</div><div class="backup-date">10 มี.ค. 2568 · 02:00 น. (อัตโนมัติ)</div></div><span style="font-size:26px;">✅</span></div>
+        <div style="font-size:12px;color:#666;margin-bottom:6px;">พื้นที่จัดเก็บ: 2.4 GB / 10 GB (24%)</div>
+        <div class="prog" style="margin-bottom:14px;"><div class="prog-fill" style="background:var(--indigo-m);width:24%;"></div></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-indigo btn-sm" onclick="showToast('💾 กำลังสำรองข้อมูล...')">💾 สำรองเดี๋ยวนี้</button>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('🔄 เลือกไฟล์สำรอง')">🔄 กู้คืนข้อมูล</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:14px;font-weight:700;color:var(--indigo);margin-bottom:12px;">📋 บันทึกการเข้าใช้งาน</div>
+        <div class="log-row normal"><div class="log-title">นายธนภัทร เข้าสู่ระบบ</div><div class="log-detail">10 มี.ค. 2568 · 08:14 น. · IP: 192.168.1.10</div></div>
+        <div class="log-row normal"><div class="log-title">สหกรณ์ควนโส อัพเดตราคา</div><div class="log-detail">10 มี.ค. 2568 · 07:58 น. · IP: 192.168.1.22</div></div>
+        <div class="log-row warn"><div class="log-title">⚠️ นายสมชาย: Login ล้มเหลว 3 ครั้ง</div><div class="log-detail">9 มี.ค. 2568 · 22:31 น. · ระงับบัญชีแล้ว</div></div>
+        <div class="log-row normal"><div class="log-title">✅ สำรองข้อมูลอัตโนมัติ</div><div class="log-detail">10 มี.ค. 2568 · 02:00 น. · สำเร็จ</div></div>
+      </div>
+      <div class="sys-tiles">
+        <div class="sys-tile"><div class="st-icon">🔔</div><div class="st-name">การแจ้งเตือน</div><div class="st-sub">เปิดใช้งาน</div></div>
+        <div class="sys-tile"><div class="st-icon">🔒</div><div class="st-name">ความปลอดภัย</div><div class="st-sub">2FA เปิดแล้ว</div></div>
+        <div class="sys-tile"><div class="st-icon">🌐</div><div class="st-name">เซิร์ฟเวอร์</div><div class="st-sub">Online</div></div>
+        <div class="sys-tile"><div class="st-icon">📡</div><div class="st-name">API Status</div><div class="st-sub">ปกติ</div></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="showToast('🌐 เปิดการตั้งค่าระบบ')">🌐 ตั้งค่าระบบ</button>
+        <button class="btn btn-danger" style="flex:1;" onclick="logout()">🚪 ออกจากระบบ</button>
+      </div>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'admin-home','indigo')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-users','indigo')"><span class="nav-icon">👥</span><span class="nav-indicator"></span><span class="nav-label">ผู้ใช้งาน</span></button>
+    <button class="nav-btn active-indigo" onclick="navGo(this,'admin-system','indigo')"><span class="nav-icon">⚙️</span><span class="nav-indicator"></span><span class="nav-label">ระบบ</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-profile','indigo')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- ADMIN PROFILE -->
+<div class="screen" id="admin-profile">
+  <div class="page-scroll">
+    <div class="hdr hdr-indigo profile-hero">
+      <div class="profile-av">🛡️</div>
+      <div style="font-family:'Prompt',sans-serif;font-size:19px;font-weight:800;color:#fff;">ผู้ดูแลระบบ</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:4px;">Administrator · System Level</div>
+    </div>
+    <div style="margin:-26px 16px 0;position:relative;z-index:5;">
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:12px;">ข้อมูล Admin</div>
+        <div style="font-size:13px;line-height:2.4;color:#555;">
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">ชื่อ</span><span style="font-weight:600;">System Administrator</span></div>
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">Role</span><span style="font-weight:600;">Super Admin</span></div>
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">สิทธิ์</span><span style="font-weight:600;">ทั้งหมด</span></div>
+          <div style="display:flex;"><span style="width:100px;color:var(--text-muted);">2FA</span><span style="font-weight:600;color:var(--g-mid);">✓ เปิดใช้งาน</span></div>
+        </div>
+      </div>
+      <button class="btn btn-danger" onclick="logout()">🚪 ออกจากระบบ</button>
+    </div>
+    <div class="sp"></div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="navGo(this,'admin-home','indigo')"><span class="nav-icon">🏠</span><span class="nav-indicator"></span><span class="nav-label">หน้าหลัก</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-users','indigo')"><span class="nav-icon">👥</span><span class="nav-indicator"></span><span class="nav-label">ผู้ใช้งาน</span></button>
+    <button class="nav-btn" onclick="navGo(this,'admin-system','indigo')"><span class="nav-icon">⚙️</span><span class="nav-indicator"></span><span class="nav-label">ระบบ</span></button>
+    <button class="nav-btn active-indigo" onclick="navGo(this,'admin-profile','indigo')"><span class="nav-icon">👤</span><span class="nav-indicator"></span><span class="nav-label">โปรไฟล์</span></button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════════ -->
+
+<div class="modal-bg" id="m-add-harvest" onclick="if(event.target===this)closeModal('m-add-harvest')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📦 บันทึกผลผลิต</div>
+    <div class="field"><label>แปลงสวน</label><select><option>แปลง A</option><option>แปลง B</option><option>แปลง C</option></select></div>
+    <div class="field"><label>วันที่เก็บเกี่ยว</label><input type="date" value="2025-03-10"></div>
+    <div class="field"><label>ปริมาณ (กก.)</label><input type="number" placeholder="0"></div>
+    <div class="field"><label>ร้านรับซื้อ</label><select><option>สหกรณ์ควนโส</option><option>ร้านปาล์มทิพย์</option></select></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('m-add-harvest')">ยกเลิก</button>
+      <button class="btn btn-green" onclick="saveModal('m-add-harvest','✓ บันทึกผลผลิตเรียบร้อย')">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-add-care" onclick="if(event.target===this)closeModal('m-add-care')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🌿 บันทึกการดูแลสวน</div>
+    <div class="field"><label>ประเภทกิจกรรม</label><select><option>ใส่ปุ๋ย</option><option>กำจัดวัชพืช</option><option>ตัดแต่งทางใบ</option><option>อื่นๆ</option></select></div>
+    <div class="field"><label>แปลงสวน</label><select><option>แปลง A</option><option>แปลง B</option><option>แปลง C</option></select></div>
+    <div class="field"><label>วันที่</label><input type="date" value="2025-03-10"></div>
+    <div class="field"><label>รายละเอียด</label><textarea rows="3" placeholder="รายละเอียดการดูแล..."></textarea></div>
+    <div class="field"><label>ค่าใช้จ่าย (บาท)</label><input type="number" placeholder="0"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('m-add-care')">ยกเลิก</button>
+      <button class="btn btn-green" onclick="saveModal('m-add-care','✓ บันทึกการดูแลเรียบร้อย')">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-add-income" onclick="if(event.target===this)closeModal('m-add-income')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">💰 บันทึกรายรับ-รายจ่าย</div>
+    <div class="field"><label>ประเภท</label>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-green btn-sm" onclick="this.style.opacity=1;this.nextElementSibling.style.opacity=.5">💵 รายรับ</button>
+        <button class="btn btn-ghost btn-sm" style="opacity:.5;" onclick="this.style.opacity=1;this.previousElementSibling.style.opacity=.5">💸 รายจ่าย</button>
+      </div>
+    </div>
+    <div class="field"><label>หมวดหมู่</label><select><option>ขายผลผลิต</option><option>ค่าปุ๋ย</option><option>ค่าแรงงาน</option><option>ค่าขนส่ง</option><option>อื่นๆ</option></select></div>
+    <div class="field"><label>จำนวนเงิน (บาท)</label><input type="number" placeholder="0"></div>
+    <div class="field"><label>วันที่</label><input type="date" value="2025-03-10"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('m-add-income')">ยกเลิก</button>
+      <button class="btn btn-green" onclick="saveModal('m-add-income','✓ บันทึกเรียบร้อย')">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-add-plot" onclick="if(event.target===this)closeModal('m-add-plot')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🗺️ เพิ่มแปลงสวนใหม่</div>
+    <div class="field"><label>ชื่อแปลง</label><input type="text" placeholder="เช่น แปลง D"></div>
+    <div class="field"><label>พื้นที่ (ไร่)</label><input type="number" step="0.5" placeholder="0.0"></div>
+    <div class="field"><label>จำนวนต้น</label><input type="number" placeholder="0"></div>
+    <div class="field"><label>ปีที่ปลูก</label><input type="number" placeholder="2560"></div>
+    <div class="field"><label>พันธุ์ปาล์ม</label><select><option>เทเนรา</option><option>ดูรา</option><option>พิสิเฟรา</option></select></div>
+    <div class="field"><label>ที่ตั้ง</label><input type="text" placeholder="ตำบล อำเภอ จังหวัด"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('m-add-plot')">ยกเลิก</button>
+      <button class="btn btn-green" onclick="saveModal('m-add-plot','✓ เพิ่มแปลงสวนเรียบร้อย')">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-add-purchase" onclick="if(event.target===this)closeModal('m-add-purchase')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📋 บันทึกการรับซื้อ</div>
+    <div class="field brown"><label>ชื่อเกษตรกร</label><input type="text" placeholder="ค้นหาหรือพิมพ์ชื่อ"></div>
+    <div class="field brown"><label>วันที่</label><input type="date" value="2025-03-10"></div>
+    <div class="field brown"><label>ปริมาณ (กก.)</label><input type="number" placeholder="0"></div>
+    <div class="field brown"><label>เกรด</label><select><option>เกรด A (8.00 ฿/กก.)</option><option selected>เกรด B (7.80 ฿/กก.)</option><option>เกรด C (6.50 ฿/กก.)</option></select></div>
+    <div class="field brown"><label>หมายเหตุ</label><input type="text" placeholder="หมายเหตุเพิ่มเติม"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('m-add-purchase')">ยกเลิก</button>
+      <button class="btn btn-gold" onclick="saveModal('m-add-purchase','✓ บันทึกการรับซื้อเรียบร้อย')">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="m-add-user" onclick="if(event.target===this)closeModal('m-add-user')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">👤 เพิ่มผู้ใช้งานใหม่</div>
+    <div class="field indigo"><label>ประเภทผู้ใช้</label><select><option>เกษตรกร</option><option>ร้านรับซื้อ</option></select></div>
+    <div class="field indigo"><label>ชื่อ-สกุล / ชื่อร้าน</label><input type="text" placeholder="กรอกชื่อ"></div>
+    <div class="field indigo"><label>เลขบัตร / รหัสร้าน</label><input type="text" placeholder="XXXXX"></div>
+    <div class="field indigo"><label>เบอร์โทรศัพท์</label><input type="tel" placeholder="0XX-XXX-XXXX"></div>
+    <div class="field indigo"><label>รหัสผ่านเริ่มต้น</label><input type="password" placeholder="กำหนดรหัสผ่าน"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('m-add-user')">ยกเลิก</button>
+      <button class="btn btn-indigo" onclick="saveModal('m-add-user','✓ เพิ่มผู้ใช้งานเรียบร้อย')">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</div><!-- /app -->
+</body>
+</html>
